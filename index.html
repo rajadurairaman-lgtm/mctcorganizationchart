@@ -88,6 +88,14 @@ main{max-width:1900px;margin:0 auto;padding:24px max(3vw,16px) 40px}
 .mid .staff.l{justify-self:end;margin-right:22px}.mid .staff.r{justify-self:start;margin-left:22px}
 .mid .staff::after{content:"";position:absolute;top:50%;width:22px;border-top:2px dashed var(--line)}
 .mid .staff.l::after{left:100%}.mid .staff.r::after{right:100%}
+.mid3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.mid3 .c{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.mid3 .c::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--line)}
+.mid3{align-items:stretch}.mid3 .c{align-items:stretch}
+.mid3 .staff{width:170px;margin:12px 0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.mid3 .staff.l{justify-self:end;margin-right:22px}.mid3 .staff.r{justify-self:start;margin-left:22px}
+.mid3 .staff.l::after,.mid3 .staff.r::after{content:"";position:absolute;top:50%;width:22px;border-top:2px dashed var(--line)}
+.mid3 .staff.l::after{left:100%}.mid3 .staff.r::after{right:100%}
 .kid{flex-direction:column;align-items:flex-start;gap:6px;padding:12px;min-height:152px;cursor:pointer;border:0;width:100%;text-align:left;font-size:13px;height:100%;transition:transform .15s}
 .kid .ico{width:30px;height:30px}.kid .ico svg{width:16px;height:16px}
 .kid b{display:block;font-size:14px;line-height:1.2;hyphens:auto;-webkit-hyphens:auto}
@@ -138,6 +146,7 @@ main{max-width:1900px;margin:0 auto;padding:24px max(3vw,16px) 40px}
 .mgrid{display:grid;gap:10px;padding:12px;border:2px solid var(--line);border-radius:12px}
 .dchart .boss{min-width:340px}
 .ghd{border-radius:10px;padding:10px 12px;font-weight:900;font-size:16px;text-align:center;line-height:1.25}
+.dchart .row:not(.one) .ghd{min-height:113px;display:flex;flex-direction:column;justify-content:center}
 .glink{display:block;width:100%;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}.glink:hover{transform:translateY(-2px)}
 .ghd small{display:block;font-weight:400;font-size:13px;opacity:.9}
 .gl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,.15);text-align:left}
@@ -187,13 +196,13 @@ const D={
    {g:'Supplementary Group',lead:{r:'Academic Senior Teacher',n:'Ibrahim Suliman',c:'M'},m:[{r:'Learning Counselor'},{r:'Extracurricular Coordinator'},{r:'E-learning Specialist'}]},
    {g:'Site Representative',m:[{r:'Site Representative',n:'Awad Nasir'}]}]},
  technical:{name:'Technical Division',head:'Mustafa Abdelkarim',title:'Manager',c:'M',color:'tech',icon:'tool',
-  staff:['Curriculum Development Unit','OJT Coordinator'],
-  units:[{k:'Metal Unit',t:'Senior Metal Trainer',n:'Hakeem Hubail',icon:'hammer'},{k:'Safety Unit',t:'Senior Safety Trainer',n:'Abdelwahab Azhary',icon:'hard'},{k:'Electrical / Instr. Unit',t:'Senior Electrical Trainer',n:HIRE,icon:'bolt'},{k:'Assessment Unit',t:'Assessment Coordinators (2)',icon:'check'}],
+  staff:['Curriculum Development Unit','Assessment Unit','OJT Coordinator'],
+  units:[{k:'Metal Unit',t:'Senior Metal Trainer',n:'Hakeem Hubail',icon:'hammer'},{k:'Safety Unit',t:'Senior Safety Trainer',n:'Abdelwahab Azhary',icon:'hard'},{k:'Electrical / Instr. Unit',t:'Senior Electrical Trainer',n:HIRE,icon:'bolt'}],
   groups:[
    {g:'Metal Unit',lead:{r:'Senior Metal Trainer',n:'Hakeem Hubail',c:'M'},m:[...range('Welding Trainer',3,'P'),...range('Pipefitting Trainer',3,'P'),{r:'Welding Workshop Assistant',n:'Jennis James',c:'M'},{r:'Welding Workshop Assistant',n:'RejiKumar Ramachandran',c:'M'}]},
    {g:'Safety Unit',lead:{r:'Senior Safety Trainer',n:'Abdelwahab Azhary',c:'M'},m:[...range('Safety Trainer',3,'P'),...range('Scaffolding Trainer',3,'P'),{r:'Safety Workshop Assistant',n:'Nikil Sasidharan Pillai',c:'M'}]},
    {g:'Electrical / Instr. Unit',lead:{r:'Senior Electrical Trainer',n:HIRE,c:'M'},m:[...range('Electrical Trainer',3,'P'),...range('Instrumentation Trainer',3,'P'),{r:'Electrical Workshop Assistant',n:'Zeyad Mari',c:'M'}]},
-   {g:'Assessment Unit',m:range('Assessment Coordinator',2,'P')},
+   {g:'Assessment Unit',side:true,m:range('Assessment Coordinator',2,'P')},
    {g:'Curriculum Development Unit',side:true,m:[{r:'Curriculum Developer 1'},{r:'Curriculum Developer 2'}]}]},
  hse:{name:'Safety Unit (HSE)',head:'Abdulatif Osman',title:'Supervisor',c:'M',color:'safe',icon:'shield',
   units:[{k:'Clinical Services',t:'ITP provider',icon:'shield'},{k:'HSE',t:'ITP provider',icon:'hard'}],
@@ -213,6 +222,7 @@ const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const size=d=>d.groups.reduce((a,g)=>a+(g.lead?1:0)+g.m.length,1)+(d.staff?d.staff.filter(x=>!d.groups.some(g=>g.g===x)).length:0);
 const stf=(d,k,i,side)=>{const s=d.staff[i],g=d.groups.find(x=>x.side&&x.g===s);return g?`<button class="staff ${side} t-${d.color} slink" data-k="${k}-${slug(s)}" aria-label="Open ${s}">${s}<small>${g.m.length} positions</small></button>`:`<div class="staff ${side} t-${d.color}">${s}</div>`;};
 
+const srow=(d,k)=>d.staff.length===3?`<div class="mid3">${stf(d,k,0,'l')}<div class="c">${stf(d,k,1,'m')}</div>${stf(d,k,2,'r')}</div>`:`<div class="mid">${stf(d,k,0,'l')}<div class="vl"></div>${stf(d,k,1,'r')}</div>`;
 const cover=document.getElementById('cover'), detail=document.getElementById('detail'), sub=document.getElementById('sub');
 const kid=(u,k,c)=>`<div class="br" style="flex:1 1 0"><button class="card kid t-${c}" data-k="${k}-${slug(u.k)}" aria-label="Open ${u.k}"><div class="ico ${c}">${I[u.icon]}</div><div><b>${u.k}</b><span>${u.t}</span>${u.n?`<span class="n ${u.n===HIRE?'hire':''}">${u.n}</span>`:''}</div></button></div>`;
 const divCard=(d,k)=>`<button class="card div ${d.color}" data-k="${k}" aria-label="Open ${d.name}"><div class="ico">${I[d.icon]}</div><div><div class="dname">${d.name}</div><div class="rl">${d.title}</div><div class="nm">${d.head}</div><div class="count">${size(d)} positions</div></div></button>`;
@@ -224,14 +234,14 @@ cover.innerHTML=`<div class="scroll"><div class="chart">
  <div class="stem"></div>
  <div class="row">${order.map(k=>{const d=D[k];return `<div class="br" style="flex:${d.units.length} 1 0">
   ${divCard(d,k)}
-  ${d.staff?`<div class="mid">${stf(d,k,0,'l')}<div class="vl"></div>${stf(d,k,1,'r')}</div>`:'<div class="stem ext"></div>'}
+  ${d.staff?srow(d,k):'<div class="stem ext"></div>'}
   <div class="stem"></div>
   <div class="row">${d.units.map(u=>kid(u,k,d.color)).join('')}</div>
  </div>`}).join('')}</div>
 </div></div>
  <p class="hint">Click a division or unit to see the full team.</p>`;
 
-const midEl=cover.querySelector('.br .mid');
+const midEl=cover.querySelector('.br .mid, .br .mid3');
 const fit=()=>{const h=midEl?midEl.offsetHeight:0;cover.querySelectorAll('.stem.ext').forEach(e=>e.style.height=h+'px');};
 const midObs=new ResizeObserver(fit); if(midEl) midObs.observe(midEl); fit();
 function showDetail(k,gs){
@@ -241,10 +251,10 @@ function showDetail(k,gs){
  const n=g=>(g.lead?1:0)+g.m.length;
  const card=m=>`<div class="mem t-${d.color}">${tag(m.c)}<div><div class="r">${m.r}</div>${m.n?`<div class="nn ${m.n===HIRE?'hire':m.n===TBC?'tbc':''}">${esc(m.n)}</div>`:''}</div></div>`;
  const mem=m=>`<li>${card(m)}</li>`;
- const cols=g=>{const n=g.m.length;return n<=1?1:n<=3?n:n>9?5:(one?3:2);};
- const col=g=>`<div class="br" style="flex:${cols(g)} 1 0;max-width:${one?Math.min(1500,Math.max(cols(g)*300,480)):Math.max(cols(g)*260,320)}px">
-   <${one?'div':'button'} class="ghd ${d.color}${one?'':' glink'}" ${one?'':`data-k="${k}-${slug(g.g)}" aria-label="Open ${g.g}" title="Open ${g.g}"`} ${cols(g)>1?'style="max-width:420px;width:100%;margin:0 auto"':''}>${g.g}<small>${n(g)} ${n(g)===1?'position':'positions'}</small>${g.lead?`<div class="gl">${tag(g.lead.c)}<div><div class="glr">${g.lead.r}</div><div class="gln ${g.lead.n===HIRE?'hire':''}">${esc(g.lead.n)}</div></div></div>`:''}</${one?'div':'button'}>
-   ${g.m.length?(true?`<div class="stem"></div><div class="mgrid" style="grid-template-columns:repeat(${cols(g)},minmax(0,1fr))">${g.m.map(card).join('')}</div>`:`<ul class="vt">${g.m.map(mem).join('')}</ul>`):''}
+ const cols=g=>{const n=g.m.length;return n<=1?1:n<=3?n:n>9?(one?5:3):(one?3:2);};
+ const col=g=>`<div class="br" style="flex:${one?cols(g):1} 1 0;max-width:${one?Math.min(1500,Math.max(cols(g)*300,480)):560}px">
+   <${one?'div':'button'} class="ghd ${d.color}${one?'':' glink'}" ${one?'':`data-k="${k}-${slug(g.g)}" aria-label="Open ${g.g}" title="Open ${g.g}"`} ${(!one||cols(g)>1)?'style="max-width:420px;width:100%;margin:0 auto"':''}>${g.g}<small>${n(g)} ${n(g)===1?'position':'positions'}</small>${g.lead?`<div class="gl">${tag(g.lead.c)}<div><div class="glr">${g.lead.r}</div><div class="gln ${g.lead.n===HIRE?'hire':''}">${esc(g.lead.n)}</div></div></div>`:''}</${one?'div':'button'}>
+   ${g.m.length?(true?`<div class="stem"></div><div class="mgrid" style="grid-template-columns:repeat(${cols(g)},minmax(0,1fr))${!one&&cols(g)===1?';max-width:420px;width:100%;margin:0 auto':''}">${g.m.map(card).join('')}</div>`:`<ul class="vt">${g.m.map(mem).join('')}</ul>`):''}
   </div>`;
  detail.innerHTML=`
  <div class="dhead">
@@ -253,7 +263,7 @@ function showDetail(k,gs){
  <div class="upwrap"><button class="up" id="up" aria-label="Back to overview" title="Back to overview">${I.up}</button></div>
  <div class="scroll"><div class="dchart" style="min-width:${groups.reduce((a,g)=>a+cols(g),0)*200}px">
   ${one?'':`<div class="toprow"><div class="card boss ${d.color}"><div class="ico">${I[d.icon]}</div><div><div class="dname">${d.name}</div><div class="rl">${d.title}</div><div class="nm">${d.head}</div><div class="rl">${size(d)} positions</div></div></div></div>`}
-  ${d.staff&&!one?`<div class="mid">${stf(d,k,0,'l')}<div class="vl"></div>${stf(d,k,1,'r')}</div>`:(one?'':'<div class="stem"></div>')}
+  ${d.staff&&!one?srow(d,k):(one?'':'<div class="stem"></div>')}
   <div class="row${groups.length===1?' one':''}">${groups.map(col).join('')}</div>
  </div></div>`;
  detail.querySelector('#up').onclick=()=>go(one?k:'');if(one){const u=detail.querySelector('#up');u.title=u.ariaLabel='Back to '+d.name;}
