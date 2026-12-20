@@ -167,6 +167,20 @@ main{max-width:1900px;margin:0 auto;padding:24px max(3vw,16px) 40px}
 .stafrow{display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 18px}
 .stafrow .staff{flex:1 1 200px;text-align:left}
 
+/* name vs title/unit size swap */
+.dname{font-size:17px;font-weight:900;opacity:1;line-height:1.2}
+.card .rl{font-size:16px;font-weight:700;opacity:.95}
+.nm{font-size:14px;font-weight:400;opacity:.9}
+.boss .nm{font-size:15px}.boss .dname{font-size:19px}.boss .rl{font-size:17px}
+.kid b{font-size:15px}
+.kid span{font-size:14.5px;font-weight:700;color:var(--ink)}
+.kid span.n{font-size:13.5px;font-weight:400;color:var(--mute)}
+.glr{font-size:16px;font-weight:700;opacity:1}
+.gln{font-size:13px;font-weight:400}
+.mem .r{font-size:15px;font-weight:700}
+.mem .nn{font-size:13.5px;font-weight:400}
+.row.one .mem .r{font-size:17px}.row.one .mem .nn{font-size:15px}
+
 </style>
 <main id="detail" hidden></main>
 
@@ -230,7 +244,7 @@ cover.innerHTML=`<div class="scroll"><div class="chart">
  <div class="toprow">
   <div class="card boss"><div class="ico">${I.user}</div><div><div class="dname">Training Operations Department</div><div class="rl">Director</div><div class="nm">Waheeb Hajjat</div></div></div>
  </div>
- <div class="mid"><div></div><div class="vl"></div><div class="card asst2"><div class="ico">${I.gear}</div><div><div class="rl">TOD Assistant</div><div class="nm" style="font-size:15px">Rajadurai Raman</div></div></div></div>
+ <div class="mid"><div></div><div class="vl"></div><div class="card asst2"><div class="ico">${I.gear}</div><div><div class="rl">TOD Assistant</div><div class="nm" style="font-size:13px">Rajadurai Raman</div></div></div></div>
  <div class="stem"></div>
  <div class="row">${order.map(k=>{const d=D[k];return `<div class="br" style="flex:${d.units.length} 1 0">
   ${divCard(d,k)}
@@ -262,7 +276,7 @@ function showDetail(k,gs){
  </div>
  <div class="upwrap"><button class="up" id="up" aria-label="Back to overview" title="Back to overview">${I.up}</button></div>
  <div class="scroll"><div class="dchart" style="min-width:${groups.reduce((a,g)=>a+cols(g),0)*200}px">
-  ${one?'':`<div class="toprow"><div class="card boss ${d.color}"><div class="ico">${I[d.icon]}</div><div><div class="dname">${d.name}</div><div class="rl">${d.title}</div><div class="nm">${d.head}</div><div class="rl">${size(d)} positions</div></div></div></div>`}
+  ${one?'':`<div class="toprow"><div class="card boss ${d.color}"><div class="ico">${I[d.icon]}</div><div><div class="dname">${d.name}</div><div class="rl">${d.title}</div><div class="nm">${d.head}</div><div class="count">${size(d)} positions</div></div></div></div>`}
   ${d.staff&&!one?srow(d,k):(one?'':'<div class="stem"></div>')}
   <div class="row${groups.length===1?' one':''}">${groups.map(col).join('')}</div>
  </div></div>`;
