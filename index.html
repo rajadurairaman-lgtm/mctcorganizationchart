@@ -181,6 +181,27 @@ main{max-width:1900px;margin:0 auto;padding:24px max(3vw,16px) 40px}
 .mem .nn{font-size:13.5px;font-weight:400}
 .row.one .mem .r{font-size:17px}.row.one .mem .nn{font-size:15px}
 
+/* content-fit widths on overview */
+.chart{min-width:0;width:max-content;margin:0 auto}
+.chart>.row>.br{flex:0 0 auto!important;padding-left:14px;padding-right:14px}
+.chart .row .row>.br{flex:0 0 auto!important;padding-left:6px;padding-right:6px}
+.chart .row .row{justify-content:center}
+.chart .div{width:auto;min-width:300px;white-space:nowrap;padding-right:22px}
+.chart .kid{min-height:124px;min-width:150px;padding:12px 14px}
+.chart .kid b,.chart .kid span{white-space:nowrap;hyphens:none}
+.chart .mid3 .staff,.chart .mid .staff{width:auto;min-width:130px;white-space:nowrap;padding:8px 14px}
+
+/* staff row aligned to the unit columns below */
+.mid3{grid-template-columns:repeat(3,minmax(0,1fr))!important;position:relative}
+.mid3::before{content:"";position:absolute;top:50%;left:16.67%;right:16.67%;border-top:2px dashed var(--line)}
+.mid3 .staff.l::after,.mid3 .staff.r::after{display:none}
+.mid3>.staff,.mid3 .c .staff{justify-self:stretch!important;width:auto!important;margin:12px 6px!important}
+.mid3 .c{align-items:stretch}.mid3 .c .staff{flex:1}
+.chart .br:has(.mid3)>.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dchart .mid3{max-width:1680px;margin:0 auto}
+.dchart .mid3>.staff,.dchart .mid3 .c .staff{justify-self:center!important;width:calc(100% - 12px)!important;max-width:420px}
+.dchart .mid3 .c{justify-content:center}.dchart .mid3 .c .staff{flex:0 1 420px}
+
 </style>
 <main id="detail" hidden></main>
 
@@ -218,7 +239,7 @@ const D={
    {g:'Electrical / Instr. Unit',lead:{r:'Senior Electrical Trainer',n:HIRE,c:'M'},m:[...range('Electrical Trainer',3,'P'),...range('Instrumentation Trainer',3,'P'),{r:'Electrical Workshop Assistant',n:'Zeyad Mari',c:'M'}]},
    {g:'Assessment Unit',side:true,m:range('Assessment Coordinator',2,'P')},
    {g:'Curriculum Development Unit',side:true,m:[{r:'Curriculum Developer 1'},{r:'Curriculum Developer 2'}]}]},
- hse:{name:'Safety Unit (HSE)',head:'Abdulatif Osman',title:'Supervisor',c:'M',color:'safe',icon:'shield',
+ hse:{name:'HSE Unit',head:'Abdulatif Osman',title:'Supervisor',c:'M',color:'safe',icon:'shield',
   units:[{k:'Clinical Services',t:'ITP provider',icon:'shield'},{k:'HSE',t:'ITP provider',icon:'hard'}],
   groups:[{g:'Clinical Services',m:[{r:'Clinical Services',c:'P'}]},{g:'HSE',m:[{r:'HSE',c:'P'}]}]},
  admin:{name:'Trainees Administration Division',head:'Deeb AlMahan',title:'Supervisor',c:'M',color:'adm',icon:'team',
