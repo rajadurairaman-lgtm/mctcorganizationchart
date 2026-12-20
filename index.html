@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOD organization chart</title>
+<meta name="claude:search" content="Interactive organization chart for a training operations department. The cover page shows the director, the division heads and their main units; clicking a division opens its full team, and an up arrow returns to the overview. Styled like a clean corporate org chart with colored division cards and staff lists.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#0f141a);--card:light-dark(#fff,#18202a);--ink:light-dark(#1f2937,#e8edf2);--mute:light-dark(#5f646b,#9aa4af);--line:light-dark(#c9d1da,#334050);--navy:#1f2a44;--blue:#0a7db0;--green:#0e8a63;--purple:#6e67ae;--red:#d62828;--tint:light-dark(#eef3f7,#1e2833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Lato,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--card);border-bottom:1px solid var(--line);padding:18px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:clamp(24px,3.4vw,34px);line-height:1.05;margin:0;font-weight:900}
+header p{margin:4px 0 0;color:var(--blue);font-weight:700}
+.legend{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:6px}
+.tag{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 5px;border-radius:5px;font-size:12px;font-weight:900;color:#fff;flex:none}
+.tag.M{background:var(--blue)}.tag.P{background:#8a6d1e}.tag.N{background:var(--mute)}
+main{max-width:1900px;margin:0 auto;padding:24px max(3vw,16px) 40px}
+</style>
+<header>
+  <div>
+    <h1>Training Operations Department</h1>
+    <p id="sub">Organization chart</p>
+  </div>
+  <div class="legend">
+    <span><i class="tag M">M</i> Maharat</span>
+    <span><i class="tag P">P</i> ITP provider</span>
+    <span><b style="color:var(--red)">Red</b> To be hired</span>
+  </div>
+</header>
+
+<style>
+.card{background:var(--card);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);display:flex;align-items:center;gap:12px;padding:12px 14px}
+.ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.22)}
+.ico svg{width:22px;height:22px;fill:currentColor}
+.nm{font-weight:900;font-size:17px;line-height:1.2}
+.rl{font-size:14px;opacity:.85;line-height:1.3}
+.blue{background:var(--blue)}.green{background:var(--green)}.purple{background:var(--purple)}
+.scroll{overflow-x:auto;padding-bottom:8px}
+.chart{min-width:1760px}
+.toprow{display:flex;justify-content:center;align-items:center;position:relative}
+.boss{background:var(--navy);color:#fff;padding:14px 18px}
+.boss .nm{font-size:20px}
+.asst{position:absolute;left:calc(50% + 200px);border:2px dashed var(--line);box-shadow:none;padding:8px 12px}
+.asst::before{content:"";position:absolute;right:100%;top:50%;width:52px;border-top:2px dashed var(--line)}
+.asst .ico{background:var(--tint);color:var(--mute);width:34px;height:34px}
+.stem{width:2px;height:20px;background:var(--line);margin:0 auto}
+.row{display:flex;align-items:stretch}.br>.row{align-items:stretch}
+.br{position:relative;padding:20px 5px 0;display:flex;flex-direction:column}
+.br::before,.br::after{content:"";position:absolute;top:0;width:50%;height:20px;border-top:2px solid var(--line)}
+.br::before{right:50%}.br::after{left:50%;border-left:2px solid var(--line)}
+.br:first-child::before{border:0}.br:last-child::after{border-top:0}
+.row>.br:only-child::before,.row>.br:only-child::after{border-top:0}
+.div{cursor:pointer;border:0;width:100%;text-align:left;position:relative;transition:transform .15s}
+.div:hover,.kid:hover{transform:translateY(-2px)}
+.div .open{position:absolute;right:10px;top:10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);border-radius:20px;padding:2px 8px}
+.dname{font-size:13px;font-weight:700;opacity:.92;margin-bottom:2px}
+.count{font-size:13px;margin-top:4px;opacity:.9}
+.mgr{display:grid;grid-template-columns:.8fr 2fr .8fr;align-items:center}
+.staff{border:2px dashed var(--line);border-radius:10px;padding:8px;font-size:14px;font-weight:700;text-align:center;background:var(--card);position:relative}
+.staff small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.slink{cursor:pointer;font:inherit;font-weight:700;font-size:14px;color:inherit;transition:transform .15s}.slink:hover{transform:translateY(-2px)}
+.mgr .staff:first-child{margin-right:10px}.mgr .staff:last-child{margin-left:10px}
+.mgr .staff:first-child::after,.mgr .staff:last-child::after{content:"";position:absolute;top:50%;width:12px;border-top:2px dashed var(--line)}
+.mgr .staff:first-child::after{left:100%}.mgr .staff:last-child::after{right:100%}
+.mid{display:grid;grid-template-columns:1fr 2px 1fr;align-items:center}
+.mid .vl{align-self:stretch;background:var(--line)}
+.mid .staff{width:170px;margin:12px 0}
+.mid .staff.l{justify-self:end;margin-right:22px}.mid .staff.r{justify-self:start;margin-left:22px}
+.mid .staff::after{content:"";position:absolute;top:50%;width:22px;border-top:2px dashed var(--line)}
+.mid .staff.l::after{left:100%}.mid .staff.r::after{right:100%}
+.kid{flex-direction:column;align-items:flex-start;gap:6px;padding:12px;min-height:152px;cursor:pointer;border:0;width:100%;text-align:left;font-size:13px;height:100%;transition:transform .15s}
+.kid .ico{width:30px;height:30px}.kid .ico svg{width:16px;height:16px}
+.kid b{display:block;font-size:14px;line-height:1.2;hyphens:auto;-webkit-hyphens:auto}
+.kid span{display:block;color:var(--mute);line-height:1.3;font-size:13.5px}
+.kid span.n{color:var(--ink);font-weight:700;font-size:15px}
+.kid .hire{color:var(--red)!important}
+.acad{background:#a9d9f2;color:#0b2a3d}.tech{background:#f7cd4f;color:#3b2c00}.safe{background:#86d3a3;color:#0c3320}.adm{background:#d9dee4;color:#1f2937}
+.acad .ico,.tech .ico,.safe .ico,.adm .ico{background:rgba(255,255,255,.55)}
+.kid .ico.acad{background:#a9d9f2}.kid .ico.tech{background:#f7cd4f}.kid .ico.safe{background:#86d3a3}.kid .ico.adm{background:#d9dee4}
+.asst2{justify-self:start;margin:12px 0 12px 80px;border:2px dashed var(--line);box-shadow:none;padding:8px 12px;position:relative}
+.asst2::after{content:"";position:absolute;right:100%;top:50%;width:80px;border-top:2px dashed var(--line)}
+.asst2 .ico{background:var(--tint);color:var(--mute);width:34px;height:34px}
+.chart .div{width:310px;max-width:100%;align-self:center;min-height:112px}
+.t-acad,.card.t-acad,.mem.t-acad,.staff.t-acad{background:#e3f3fc}.t-tech,.card.t-tech,.mem.t-tech,.staff.t-tech{background:#fdf2cc}.t-safe,.card.t-safe,.mem.t-safe,.staff.t-safe{background:#dcf3e5}.t-adm,.card.t-adm,.mem.t-adm,.staff.t-adm{background:#eceff2}
+.ldr.t-acad{border-color:#a9d9f2}.ldr.t-tech{border-color:#f7cd4f}.ldr.t-safe{border-color:#86d3a3}.ldr.t-adm{border-color:#c3c9d0}
+:root[data-theme=dark] .t-acad,:root[data-theme=dark] .t-tech,:root[data-theme=dark] .t-safe,:root[data-theme=dark] .t-adm{color:#1f2937}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin:22px 0 0}
+</style>
+<main id="cover" hidden></main>
+
+<style>
+.dhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.up{width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.up svg{width:24px;height:24px;fill:currentColor}
+.dhead .lead{flex:1 1 320px;color:#fff}
+.dhead .lead .nm{font-size:22px}
+.crumb{font-size:15px;color:var(--mute)}
+.crumb a{color:var(--blue);font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;align-items:start}
+.grp{background:var(--card);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);overflow:hidden}
+.grp h3{margin:0;padding:12px 14px;font-size:17px;color:#fff;display:flex;justify-content:space-between;gap:8px}
+.grp h3 small{font-weight:400;opacity:.9;font-size:14px;white-space:nowrap}
+.ghead{padding:10px 14px;background:var(--tint);display:flex;gap:10px;align-items:center}
+.ghead .t{font-size:13px;color:var(--mute)}
+.ghead .n{font-weight:900}
+.grp ul{list-style:none;margin:0;padding:4px 14px 10px}
+.grp li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.grp li:last-child{border-bottom:0}
+.grp li .who{display:block;color:var(--mute);font-size:14px;font-weight:700}
+.hire{color:var(--red)!important;font-weight:700}
+.tbc{font-style:italic}
+.grid.single{grid-template-columns:minmax(0,560px)}
+.dchart{padding-top:4px}
+.dchart .row{justify-content:center}
+.row.one{justify-content:center}.row.one>.br{padding-top:0}.row.one>.br::before,.row.one>.br::after{display:none}.row.one .ghd{font-size:20px;padding:14px}
+.row.one .mgrid{gap:14px;padding:16px}.row.one .mem{padding:18px 16px;min-height:96px}.row.one .mem .r{font-size:16px}.row.one .mem .nn{font-size:16px}.row.one .mem .tag{min-width:26px;height:24px;font-size:13px}.row.one>.br{width:100%}
+.mgrid{display:grid;gap:10px;padding:12px;border:2px solid var(--line);border-radius:12px}
+.dchart .boss{min-width:340px}
+.ghd{border-radius:10px;padding:10px 12px;font-weight:900;font-size:16px;text-align:center;line-height:1.25}
+.ghd small{display:block;font-weight:400;font-size:13px;opacity:.9}
+.gl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,.15);text-align:left}
+.glr{font-size:13px;font-weight:400;opacity:.85}
+.gln{font-size:16px;font-weight:900}
+.gln.hire{color:var(--red)}
+.ldr{padding:10px 12px;gap:10px;border:2px solid var(--line)}
+.r{font-size:13px;color:var(--mute);line-height:1.3}
+.nn{font-weight:900;font-size:15px;line-height:1.3}
+.nn.tbc{font-style:italic;font-weight:700;color:var(--mute)}
+.vt{list-style:none;margin:0;padding:0 0 0 26px}
+.vt li{position:relative;margin-top:10px}
+.vt li::before{content:"";position:absolute;left:-14px;top:50%;width:14px;border-top:2px solid var(--line)}
+.vt li::after{content:"";position:absolute;left:-14px;top:-10px;bottom:0;border-left:2px solid var(--line)}
+.vt li:last-child::after{bottom:50%}
+.mem{background:var(--card);border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.12);padding:8px 10px;display:flex;gap:10px;align-items:center}
+.mem .r{color:var(--ink);font-size:14px}
+.stafrow{display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 18px}
+.stafrow .staff{flex:1 1 200px;text-align:left}
+
+</style>
+<main id="detail" hidden></main>
+
+<script>
+{
+const I={
+ user:'<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg>',
+ book:'<svg viewBox="0 0 24 24"><path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zm16 0h-5a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h5z"/></svg>',
+ cap:'<svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17l7 4 7-4v-3.8L12 17z"/></svg>',
+ tool:'<svg viewBox="0 0 24 24"><path d="M22.7 19 13.6 9.9a6 6 0 0 0-7.7-7.7l3.9 3.9-2.8 2.8L3 5a6 6 0 0 0 7.7 7.7l9.1 9.1a1 1 0 0 0 1.4 0l1.5-1.5a1 1 0 0 0 0-1.3z"/></svg>',
+ shield:'<svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/></svg>',
+ team:'<svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0h-1a5 5 0 0 1 3 4v3h6v-3c0-2.7-5.3-4-8-4z"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+ hard:'<svg viewBox="0 0 24 24"><path d="M2 18h20v2H2zm1-2a9 9 0 0 1 6-8.5V12h2V5h2v7h2V7.5a9 9 0 0 1 6 8.5z"/></svg>',
+ hammer:'<svg viewBox="0 0 24 24"><path d="m2 19.6 9.6-9.6 2.4 2.4L4.4 22zM14 3l7 7-2.8 2.8-7-7z"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-9 14-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8z"/></svg>',
+ up:'<svg viewBox="0 0 24 24"><path d="M12 4 4 12l1.4 1.4L11 7.8V20h2V7.8l5.6 5.6L20 12z"/></svg>',
+ gear:'<svg viewBox="0 0 24 24"><path d="M10 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3 0-8 1.5-8 4.5V21h10.5a6 6 0 0 1 1.3-6.4A13 13 0 0 0 10 14zm9.4 3.5.9-.7-1-1.7-1 .4a3 3 0 0 0-1-.6l-.2-1.1h-2l-.2 1.1a3 3 0 0 0-1 .6l-1-.4-1 1.7.9.7a3 3 0 0 0 0 1.1l-.9.7 1 1.7 1-.4a3 3 0 0 0 1 .6l.2 1.1h2l.2-1.1a3 3 0 0 0 1-.6l1 .4 1-1.7-.9-.7a3 3 0 0 0 0-1.1zM17 19a1 1 0 1 1 1-1 1 1 0 0 1-1 1z"/></svg>'
+};
+const range=(p,n,c)=>Array.from({length:n},(_,i)=>({r:`${p} ${i+1}`,c}));
+const TBC='Name TBC', HIRE='To be hired';
+const D={
+ academic:{name:'Academic Division',head:'Abdalla Moheb',title:'Manager',c:'M',color:'acad',icon:'cap',
+  units:[{k:'Foundation Group',t:'Academic Senior Teacher',n:'Osama Hassan',icon:'book'},{k:'Supplementary Group',t:'Academic Senior Teacher',n:'Ibrahim Suliman',icon:'book'}],
+  groups:[
+   {g:'Foundation Group',lead:{r:'Academic Senior Teacher',n:'Osama Hassan',c:'M'},m:[...range('English Teacher',13,'P'),{r:'Maths',c:'P'},{r:'WSE',c:'P'}]},
+   {g:'Supplementary Group',lead:{r:'Academic Senior Teacher',n:'Ibrahim Suliman',c:'M'},m:[{r:'Learning Counselor'},{r:'Extracurricular Coordinator'},{r:'E-learning Specialist'}]},
+   {g:'Site Representative',m:[{r:'Site Representative',n:'Awad Nasir'}]}]},
+ technical:{name:'Technical Division',head:'Mustafa Abdelkarim',title:'Manager',c:'M',color:'tech',icon:'tool',
+  staff:['Curriculum Development Unit','OJT Coordinator'],
+  units:[{k:'Metal Unit',t:'Senior Metal Trainer',n:'Hakeem Hubail',icon:'hammer'},{k:'Safety Unit',t:'Senior Safety Trainer',n:'Abdelwahab Azhary',icon:'hard'},{k:'Electrical / Instr. Unit',t:'Senior Electrical Trainer',n:HIRE,icon:'bolt'},{k:'Assessment Unit',t:'Assessment Coordinators (2)',icon:'check'}],
+  groups:[
+   {g:'Metal Unit',lead:{r:'Senior Metal Trainer',n:'Hakeem Hubail',c:'M'},m:[...range('Welding Trainer',3,'P'),...range('Pipefitting Trainer',3,'P'),{r:'Welding Workshop Assistant',n:TBC,c:'M'}]},
+   {g:'Safety Unit',lead:{r:'Senior Safety Trainer',n:'Abdelwahab Azhary',c:'M'},m:[...range('Safety Trainer',3,'P'),...range('Scaffolding Trainer',3,'P'),{r:'Safety Workshop Assistant',n:TBC,c:'M'}]},
+   {g:'Electrical / Instr. Unit',lead:{r:'Senior Electrical Trainer',n:HIRE,c:'M'},m:[...range('Electrical Trainer',3,'P'),...range('Instrumentation Trainer',3,'P'),{r:'Electrical Workshop Assistant',n:TBC,c:'M'}]},
+   {g:'Assessment Unit',m:range('Assessment Coordinator',2,'P')},
+   {g:'Curriculum Development Unit',side:true,m:[{r:'Curriculum Developer 1'},{r:'Curriculum Developer 2'}]}]},
+ hse:{name:'Safety Unit (HSE)',head:'Abdulatif Osman',title:'Supervisor',c:'M',color:'safe',icon:'shield',
+  units:[{k:'Clinical Services',t:'ITP provider',icon:'shield'},{k:'HSE',t:'ITP provider',icon:'hard'}],
+  groups:[{g:'Clinical Services',m:[{r:'Clinical Services',c:'P'}]},{g:'HSE',m:[{r:'HSE',c:'P'}]}]},
+ admin:{name:'Trainees Administration Division',head:'Deeb AlMahan',title:'Supervisor',c:'M',color:'adm',icon:'team',
+  units:[{k:'Admission',t:'Registrar',n:'Farouk',icon:'check'},{k:'Graduation',t:'Graduation Coordinator',n:'Khaled Alotaibi',icon:'cap'},{k:'Trainee Affairs',t:'Counselors (4)',icon:'team'}],
+  groups:[
+   {g:'Admission',lead:{r:'Registrar',n:'Farouk',c:'M'},m:[{r:'Admin Clerk II',n:'Fahad Aldawsari',c:'M'},{r:'Admin Clerk II',n:'Khaled AlOtaibi',c:'N'}]},
+   {g:'Graduation',lead:{r:'Graduation Coordinator',n:'Khaled Alotaibi',c:'M'},m:[]},
+   {g:'Trainee Affairs',m:[{r:'Counselor I',n:TBC,c:'M'},{r:'Counselor II',n:TBC,c:'P'},{r:'Counselor II',n:TBC,c:'P'},{r:'Counselor II',n:TBC,c:'P'}]}]}
+};
+const order=['academic','technical','hse','admin'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=c=>c?`<i class="tag ${c}" title="${c==='M'?'Maharat':c==='P'?'ITP provider':'Code '+c}">${c}</i>`:'';
+const who=n=>!n?'':n===HIRE?`<span class="who hire">${n}</span>`:n===TBC?`<span class="who tbc">${n}</span>`:`<span class="who">${esc(n)}</span>`;
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const size=d=>d.groups.reduce((a,g)=>a+(g.lead?1:0)+g.m.length,1)+(d.staff?d.staff.filter(x=>!d.groups.some(g=>g.g===x)).length:0);
+const stf=(d,k,i,side)=>{const s=d.staff[i],g=d.groups.find(x=>x.side&&x.g===s);return g?`<button class="staff ${side} t-${d.color} slink" data-k="${k}-${slug(s)}" aria-label="Open ${s}">${s}<small>${g.m.length} positions</small></button>`:`<div class="staff ${side} t-${d.color}">${s}</div>`;};
+
+const cover=document.getElementById('cover'), detail=document.getElementById('detail'), sub=document.getElementById('sub');
+const kid=(u,k,c)=>`<div class="br" style="flex:1 1 0"><button class="card kid t-${c}" data-k="${k}-${slug(u.k)}" aria-label="Open ${u.k}"><div class="ico ${c}">${I[u.icon]}</div><div><b>${u.k}</b><span>${u.t}</span>${u.n?`<span class="n ${u.n===HIRE?'hire':''}">${u.n}</span>`:''}</div></button></div>`;
+const divCard=(d,k)=>`<button class="card div ${d.color}" data-k="${k}" aria-label="Open ${d.name}"><div class="ico">${I[d.icon]}</div><div><div class="dname">${d.name}</div><div class="rl">${d.title}</div><div class="nm">${d.head}</div><div class="count">${size(d)} positions</div></div></button>`;
+cover.innerHTML=`<div class="scroll"><div class="chart">
+ <div class="toprow">
+  <div class="card boss"><div class="ico">${I.user}</div><div><div class="dname">Training Operations Department</div><div class="rl">Director</div><div class="nm">Waheeb Hajjat</div></div></div>
+ </div>
+ <div class="mid"><div></div><div class="vl"></div><div class="card asst2"><div class="ico">${I.gear}</div><div><div class="rl">TOD Assistant</div><div class="nm" style="font-size:15px">Rajadurai Raman</div></div></div></div>
+ <div class="stem"></div>
+ <div class="row">${order.map(k=>{const d=D[k];return `<div class="br" style="flex:${d.units.length} 1 0">
+  ${divCard(d,k)}
+  ${d.staff?`<div class="mid">${stf(d,k,0,'l')}<div class="vl"></div>${stf(d,k,1,'r')}</div>`:'<div class="stem ext"></div>'}
+  <div class="stem"></div>
+  <div class="row">${d.units.map(u=>kid(u,k,d.color)).join('')}</div>
+ </div>`}).join('')}</div>
+</div></div>
+ <p class="hint">Click a division or unit to see the full team.</p>`;
+
+const midEl=cover.querySelector('.br .mid');
+const fit=()=>{const h=midEl?midEl.offsetHeight:0;cover.querySelectorAll('.stem.ext').forEach(e=>e.style.height=h+'px');};
+const midObs=new ResizeObserver(fit); if(midEl) midObs.observe(midEl); fit();
+function showDetail(k,gs){
+ const d=D[k];
+ const groups=gs?d.groups.filter(g=>slug(g.g)===gs):d.groups.filter(g=>!g.side);
+ const one=gs&&groups.length===1;
+ const n=g=>(g.lead?1:0)+g.m.length;
+ const card=m=>`<div class="mem t-${d.color}">${tag(m.c)}<div><div class="r">${m.r}</div>${m.n?`<div class="nn ${m.n===HIRE?'hire':m.n===TBC?'tbc':''}">${esc(m.n)}</div>`:''}</div></div>`;
+ const mem=m=>`<li>${card(m)}</li>`;
+ const cols=g=>{const n=g.m.length;return n<=1?1:n<=3?n:n>9?5:(one?3:2);};
+ const col=g=>`<div class="br" style="flex:${cols(g)} 1 0;max-width:${one?Math.min(1500,Math.max(cols(g)*300,480)):Math.max(cols(g)*260,320)}px">
+   <div class="ghd ${d.color}" ${cols(g)>1?'style="max-width:420px;width:100%;margin:0 auto"':''}>${g.g}<small>${n(g)} ${n(g)===1?'position':'positions'}</small>${g.lead?`<div class="gl">${tag(g.lead.c)}<div><div class="glr">${g.lead.r}</div><div class="gln ${g.lead.n===HIRE?'hire':''}">${esc(g.lead.n)}</div></div></div>`:''}</div>
+   ${g.m.length?(true?`<div class="stem"></div><div class="mgrid" style="grid-template-columns:repeat(${cols(g)},minmax(0,1fr))">${g.m.map(card).join('')}</div>`:`<ul class="vt">${g.m.map(mem).join('')}</ul>`):''}
+  </div>`;
+ detail.innerHTML=`
+ <div class="dhead">
+  <button class="up" id="up" aria-label="Back to overview" title="Back to overview">${I.up}</button>
+  <div class="crumb"><a id="home">Training Operations Department</a> › ${one?`<a id="divlink">${d.name}</a> › ${groups[0].g}`:d.name}</div>
+ </div>
+ <div class="scroll"><div class="dchart" style="min-width:${groups.reduce((a,g)=>a+cols(g),0)*200}px">
+  ${one?'':`<div class="toprow"><div class="card boss ${d.color}"><div class="ico">${I[d.icon]}</div><div><div class="dname">${d.name}</div><div class="rl">${d.title}</div><div class="nm">${d.head}</div><div class="rl">${size(d)} positions</div></div></div></div>`}
+  ${d.staff&&!one?`<div class="mid">${stf(d,k,0,'l')}<div class="vl"></div>${stf(d,k,1,'r')}</div>`:(one?'':'<div class="stem"></div>')}
+  <div class="row${groups.length===1?' one':''}">${groups.map(col).join('')}</div>
+ </div></div>`;
+ detail.querySelector('#up').onclick=()=>go('');
+ detail.querySelector('#home').onclick=()=>go('');
+ const dl=detail.querySelector('#divlink'); if(dl) dl.onclick=()=>go(k);
+}
+function render(){
+ const h=location.hash.slice(1), i=h.indexOf('-'), k=i<0?h:h.slice(0,i), gs=i<0?'':h.slice(i+1);
+ if(D[k]&&(!gs||D[k].groups.some(g=>slug(g.g)===gs))){showDetail(k,gs);cover.hidden=true;detail.hidden=false;sub.textContent=gs?D[k].groups.find(g=>slug(g.g)===gs).g:D[k].name;detail.querySelector('#up').focus({preventScroll:true});}
+ else{cover.hidden=false;detail.hidden=true;sub.textContent='Organization chart';}
+ scrollTo(0,0);
+}
+function go(k){if(k)location.hash=k;else history.replaceState(null,'',location.pathname+location.search),render();if(k&&location.hash==='#'+k)render();}
+cover.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)location.hash=b.dataset.k;});
+detail.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)location.hash=b.dataset.k;});
+addEventListener('hashchange',render);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!detail.hidden)go('');});
+render();
+}
+</script>
+</body>
+</html>
