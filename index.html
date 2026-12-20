@@ -28,12 +28,14 @@ header p{margin:4px 0 0;color:var(--blue);font-weight:700}
 .legend span{display:flex;align-items:center;gap:6px}
 .tag{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 5px;border-radius:5px;font-size:12px;font-weight:900;color:#fff;flex:none}
 .tag.M{background:var(--blue)}.tag.P{background:#8a6d1e}.tag.N{background:var(--mute)}
+.mob{display:none;color:var(--mute)!important;font-weight:400!important;font-size:14px}@media(max-width:700px){.mob{display:block}}
 main{max-width:1900px;margin:0 auto;padding:24px max(3vw,16px) 40px}
 </style>
 <header>
   <div>
     <h1>Training Operations Department</h1>
     <p id="sub">Organization chart</p>
+    <p class="mob">Tip: turn your phone sideways or pinch to zoom in.</p>
   </div>
   <div class="legend">
     <span><i class="tag M">M</i> Maharat</span>
@@ -252,10 +254,20 @@ function showDetail(k,gs){
  detail.querySelector('#home').onclick=()=>go('');
  const dl=detail.querySelector('#divlink'); if(dl) dl.onclick=()=>go(k);
 }
+function fitView(){
+ document.querySelectorAll('.chart,.dchart').forEach(el=>{
+  if(el.closest('[hidden]'))return;
+  el.style.zoom=1;
+  const box=el.parentElement, avail=box.clientWidth, w=el.scrollWidth;
+  el.style.zoom=w>avail+1?(avail/w).toFixed(4):1;
+ });
+}
+const fitObs=new ResizeObserver(()=>fitView()); fitObs.observe(document.body);
 function render(){
  const h=location.hash.slice(1), i=h.indexOf('-'), k=i<0?h:h.slice(0,i), gs=i<0?'':h.slice(i+1);
  if(D[k]&&(!gs||D[k].groups.some(g=>slug(g.g)===gs))){showDetail(k,gs);cover.hidden=true;detail.hidden=false;sub.textContent=gs?D[k].groups.find(g=>slug(g.g)===gs).g:D[k].name;detail.querySelector('#up').focus({preventScroll:true});}
  else{cover.hidden=false;detail.hidden=true;sub.textContent='Organization chart';}
+ fitView();
  scrollTo(0,0);
 }
 function go(k){if(k)location.hash=k;else history.replaceState(null,'',location.pathname+location.search),render();if(k&&location.hash==='#'+k)render();}
