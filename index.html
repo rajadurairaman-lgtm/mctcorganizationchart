@@ -30,7 +30,7 @@ header p{margin:4px 0 0;color:var(--blue);font-weight:700}
 .tag.M{background:var(--blue)}.tag.P{background:#8a6d1e}.tag.N{background:var(--mute)}
 .mob{display:none;color:var(--mute)!important;font-weight:400!important;font-size:14px}@media(max-width:700px){.mob{display:block}}
 main{max-width:1900px;margin:0 auto;padding:24px max(3vw,16px) 40px}
-.logo{flex:none;background:#fff;border-radius:10px;padding:6px 10px;display:flex;align-items:center}
+.logo{flex:none;margin-left:auto;background:#fff;border-radius:10px;padding:6px 10px;display:flex;align-items:center}
 .logo img{height:56px;width:auto;display:block}
 @media(max-width:700px){.logo img{height:40px}}
 </style>
@@ -202,6 +202,15 @@ main{max-width:1900px;margin:0 auto;padding:24px max(3vw,16px) 40px}
 .dchart .mid3>.staff,.dchart .mid3 .c .staff{justify-self:center!important;width:calc(100% - 12px)!important;max-width:420px}
 .dchart .mid3 .c{justify-content:center}.dchart .mid3 .c .staff{flex:0 1 420px}
 
+/* more vertical breathing room */
+.stem{height:34px}
+.br{padding-top:34px}.br::before,.br::after{height:34px}
+.row.one>.br{padding-top:0}
+.asst2{margin-top:26px!important;margin-bottom:26px!important}
+.mid .staff{margin-top:24px;margin-bottom:24px}
+.mid3>.staff,.mid3 .c .staff{margin-top:24px!important;margin-bottom:24px!important}
+.upwrap{margin-bottom:24px}
+
 </style>
 <main id="detail" hidden></main>
 
@@ -305,12 +314,14 @@ function showDetail(k,gs){
  detail.querySelector('#home').onclick=()=>go('');
  const dl=detail.querySelector('#divlink'); if(dl) dl.onclick=()=>go(k);
 }
+const BASE_DPR=devicePixelRatio||1;
 function fitView(){
  document.querySelectorAll('.chart,.dchart').forEach(el=>{
   if(el.closest('[hidden]'))return;
   el.style.zoom=1;
   const box=el.parentElement, avail=box.clientWidth, w=el.scrollWidth;
-  el.style.zoom=w>avail+1?(avail/w).toFixed(4):1;
+  const zf=devicePixelRatio/BASE_DPR, room=avail*zf;
+  el.style.zoom=w>room+1?(room/w).toFixed(4):1;
  });
 }
 const fitObs=new ResizeObserver(()=>fitView()); fitObs.observe(document.body);
